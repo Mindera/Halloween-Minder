@@ -46,7 +46,7 @@ import {
 import { Renderer, type Rect } from './render';
 import { buildCard, fallbackLinks, shareScore, type ShareInfo } from './share';
 import { ITEM_ART, MONSTER_ART, bake, drawGooglyEye } from './sprites';
-import { highScore, loadDaily, loadMinder, loadScores, saveDaily, saveMinder, saveScore } from './storage';
+import { hasPulled, highScore, loadDaily, loadMinder, loadScores, saveDaily, saveMinder, saveScore, savePulled } from './storage';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const minderSrc = (id: string) => `${import.meta.env.BASE_URL}minders/${id}.png`;
@@ -130,6 +130,11 @@ class App {
     onThrow: () => {
       if (++this.throws >= 3) this.fling.hurry();
       this.pullHint(this.throws);
+      // The first real throw shows they've got it: no more "Pull me!".
+      if (!hasPulled()) {
+        savePulled();
+        $('pull-hint').hidden = true;
+      }
     },
     onHome: () => this.openSecret(),
   });
@@ -556,6 +561,7 @@ class App {
 
   private refreshTitle() {
     $<HTMLImageElement>('title-minder').src = minderSrc(this.minders[0].id);
+    $('pull-hint').hidden = hasPulled();
     $('title-best').textContent = highScore().toLocaleString('en-US');
     const day = dailyKey();
     const best = loadDaily()[day];

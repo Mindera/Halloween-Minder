@@ -25,6 +25,7 @@ export const en = {
     /** After the 1st and 2nd throw of the title Minder (the 3rd opens the secret). */
     pullMore: 'Keep going for a surprise! 🤫',
     pullOnce: 'One more!',
+    pullHint: 'Pull me!',
   },
   select: {
     title: 'Pick your Minder',

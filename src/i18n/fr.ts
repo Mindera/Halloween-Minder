@@ -21,6 +21,7 @@ export const fr: Dict = {
     /** After the 1st and 2nd throw of the title Minder (the 3rd opens the secret). */
     pullMore: 'Continue pour une surprise ! 🤫',
     pullOnce: 'Encore une !',
+    pullHint: 'Tire-moi !',
   },
   select: {
     title: 'Choisis ton Minder',

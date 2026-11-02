@@ -9,6 +9,7 @@ export interface ScoreEntry {
 
 const KEY = 'hm.scores';
 const MINDER_KEY = 'hm.minder';
+const PULLED_KEY = 'hm.pulled';
 
 export function loadScores(): ScoreEntry[] {
   try {
@@ -48,6 +49,23 @@ export function loadMinder(): string | null {
 export function saveMinder(id: string) {
   try {
     localStorage.setItem(MINDER_KEY, id);
+  } catch {
+    /* ignore */
+  }
+}
+
+/** Whether the title Minder has ever been pulled and thrown (then its "Pull me!" hint stays away). */
+export function hasPulled(): boolean {
+  try {
+    return localStorage.getItem(PULLED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function savePulled() {
+  try {
+    localStorage.setItem(PULLED_KEY, '1');
   } catch {
     /* ignore */
   }

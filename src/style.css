@@ -636,6 +636,79 @@ h3 {
   filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
 }
 
+/* Until the title Minder has been thrown once, a bubble beside it invites a pull. */
+.hero-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.pull-hint {
+  position: absolute;
+  left: calc(50% + clamp(36px, 11vw, 58px));
+  top: 4px;
+  padding: 5px 10px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--orange);
+  color: #1a0b2e;
+  font-weight: 800;
+  font-size: 14px;
+  max-width: calc(50vw - clamp(36px, 11vw, 58px) - 12px);
+  width: max-content;
+  pointer-events: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transform-origin: 0 100%;
+  animation: pull-hint 2.4s infinite ease-in-out;
+  transition: opacity 0.2s;
+}
+.pull-hint[hidden] {
+  display: none;
+}
+@media (max-width: 360px) {
+  .pull-hint {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+}
+.pull-hint::before {
+  content: '👆';
+  margin-inline-end: 4px;
+  display: inline-block;
+  animation: pull-tug 2.4s infinite ease-in-out;
+}
+#title-minder.flung + .pull-hint,
+#title-minder.climbing + .pull-hint {
+  opacity: 0;
+}
+html[dir='rtl'] .pull-hint {
+  left: auto;
+  right: calc(50% + clamp(36px, 11vw, 58px));
+  border-radius: 14px 14px 4px 14px;
+  transform-origin: 100% 100%;
+}
+@keyframes pull-hint {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+  70% {
+    transform: rotate(-6deg) scale(1.08);
+  }
+  80% {
+    transform: rotate(4deg) scale(1.04);
+  }
+}
+@keyframes pull-tug {
+  0%,
+  40%,
+  100% {
+    transform: translate(0, 0);
+  }
+  55% {
+    transform: translate(10px, 8px) rotate(15deg);
+  }
+}
+
 /* The title screen's secret climb (see climb.ts): an overlay on top, the title scrolls away underneath.
    Dressed in Mindera's colours (mindera.com): brand yellow on black. */
 .title-panel {
@@ -1217,7 +1290,7 @@ h3 {
   h2.spooky {
     font-size: 30px;
   }
-  .title-panel .hero,
+  .title-panel .hero-wrap,
   .title-panel .sub,
   .over-panel .hero {
     display: none;

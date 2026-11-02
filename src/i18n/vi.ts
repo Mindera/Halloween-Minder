@@ -21,6 +21,7 @@ export const vi: Dict = {
     /** After the 1st and 2nd throw of the title Minder (the 3rd opens the secret). */
     pullMore: 'Tiếp tục để nhận bất ngờ! 🤫',
     pullOnce: 'Thêm một lần nữa!',
+    pullHint: 'Kéo tôi đi!',
   },
   select: {
     title: 'Chọn Minder của bạn',

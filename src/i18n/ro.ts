@@ -21,6 +21,7 @@ export const ro: Dict = {
     /** After the 1st and 2nd throw of the title Minder (the 3rd opens the secret). */
     pullMore: 'Continuă pentru o surpriză! 🤫',
     pullOnce: 'Încă una!',
+    pullHint: 'Trage-mă!',
   },
   select: {
     title: 'Alege-ți Minderul',
